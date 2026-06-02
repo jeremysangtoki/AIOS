@@ -1,0 +1,9 @@
+# Keep large or irrelevant files out of Claude's context window
+node_modules/
+.git/
+*.log
+.DS_Store
+
+# Generated outputs can grow large — Claude reads them on demand, not every session
+outputs/briefs/
+outputs/analyses/

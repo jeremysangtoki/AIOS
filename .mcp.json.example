@@ -1,0 +1,43 @@
+{
+  "_comment": "Copy this file to .mcp.json and fill in your tokens. /setup wires up the servers your business uses. Supabase is the only one you always need. Restart Claude Code after any change so the new servers bind.",
+
+  "mcpServers": {
+    "supabase": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supabase/mcp-server-supabase",
+        "--access-token",
+        "REPLACE_WITH_SUPABASE_ACCESS_TOKEN",
+        "--project-ref",
+        "REPLACE_WITH_SUPABASE_PROJECT_REF"
+      ]
+    },
+
+    "_gmail_example": {
+      "_note": "Gmail MCP. Step 1: run in a Terminal (outside Claude Code): npx @gongrzhe/server-gmail-autoauth-mcp auth — complete the Google OAuth flow in your browser. Step 2: rename this key to 'gmail'. No binary path needed — npx handles it.",
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@gongrzhe/server-gmail-autoauth-mcp"]
+    },
+
+    "_render_example": {
+      "_note": "Render MCP — only needed if you deploy the Telegram bot. Rename to 'render' and add your Render API key.",
+      "type": "http",
+      "url": "https://mcp.render.com/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_RENDER_API_KEY"
+      }
+    },
+
+    "_hubspot_example": {
+      "_note": "Example CRM MCP (HubSpot). Rename to 'hubspot' and add your token. Replace with whatever CRM you use — /setup helps you find the right MCP server.",
+      "type": "http",
+      "url": "https://mcp.hubspot.com/anthropic",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_HUBSPOT_TOKEN"
+      }
+    }
+  }
+}

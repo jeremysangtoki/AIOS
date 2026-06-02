@@ -1,0 +1,20 @@
+# Secrets — never commit
+.env.local
+.env
+
+# Local MCP config (may contain tokens). Commit .mcp.json.example instead.
+.mcp.json
+
+# Dependencies
+node_modules/
+
+# Generated outputs (your private briefs and analyses stay local)
+outputs/briefs/*
+outputs/analyses/*
+!outputs/briefs/.gitkeep
+!outputs/analyses/.gitkeep
+
+# OS / editor noise
+.DS_Store
+*.log
+.vscode/
